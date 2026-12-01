@@ -10,13 +10,10 @@
 [profile.default]
 test-threads = 8
 
-# Heavy tests cost two slots each, so at most four of them run at once while the
-# light unit-test binaries still use all eight slots. The filter names packages,
-# not `binary_id()`s: nextest refuses a config whose filter matches no binary in
-# the current selection, which would break every `cargo nextest run -p <crate>`.
-[[profile.default.overrides]]
-filter = 'package(mbv-player) | package(mbv-remote-player) | package(mbv-daemon)'
-threads-required = 2
+# No heavy-test override here: the packages that need two slots (mbv-player,
+# mbv-remote-player, mbv-daemon) are git dependencies of this workspace, not
+# members, so a `package()` filter naming them matches nothing and nextest
+# refuses the config.
 
 # Local test-suite length budget. Only `make test` uses this profile
 # (`--profile local`); CI runs nextest without it. A run that takes longer than
