@@ -17,9 +17,9 @@ test = []
 workspace = true
 
 [dependencies]
-mbv-theme = { path = "../mbv-theme" }
-mbv-images = { path = "../mbv-images" }
-mbv-ui-model = { path = "../mbv-ui-model" }
+mbv-theme = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-images = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-ui-model = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 image.workspace = true
 ratatui.workspace = true
 ratatui-image = { workspace = true, features = ["crossterm"] }

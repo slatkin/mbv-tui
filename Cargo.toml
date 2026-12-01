@@ -1,0 +1,106 @@
+[workspace]
+# The TUI Client, split out of slatkin/mbv. The four crates are the whole
+# workspace. Every other mbv crate they use is a git dependency pinned to one
+# mbv commit, TUI_PIN_REV (see [workspace.dependencies] and README.md).
+resolver = "3"
+members = ["crates/mbv-tui", "crates/mbv-components", "crates/mbv-render", "crates/mbv-tui-support"]
+
+[workspace.package]
+version = "0.30.1"
+edition = "2024"
+# MSRV policy (M-MSRV): a few minors behind the rust-toolchain.toml pin. Bump
+# alongside a pin bump, never independently, and verify with an installed
+# toolchain of exactly this version (cargo +<version> check --workspace
+# --all-targets) before committing the bump. Bumping MSRV is a minor release.
+rust-version = "1.96"
+license = "MIT"
+repository = "https://github.com/slatkin/mbv"
+keywords = ["emby", "tui", "media-player", "audiobookshelf", "terminal"]
+categories = ["command-line-utilities", "multimedia::audio", "multimedia::video"]
+
+[workspace.dependencies]
+serde_json = "1"
+uuid = { version = "1", default-features = false, features = ["std"] }
+libc = "0.2"
+mimalloc = "0.1"
+rstest = { version = "0.29", default-features = false }
+time = { version = "0.3", default-features = false, features = ["std"] }
+tracing = "0.1.44"
+ratatui = "0.30"
+crossterm = "0.29"
+tuirealm = "4.1"
+textwrap = { version = "0.16", default-features = false }
+ratatui-image = { version = "11", default-features = false }
+image = { version = "0.25", default-features = false }
+unicode-width = "0.2.2"
+tui-scrollbar = "0.2.7"
+criterion = "0.8"
+foldhash = "0.2"
+
+[workspace.lints.clippy]
+mod_module_files = "deny"
+# Cannot be overridden by an inline allow/expect: params structs, not
+# suppressions (issue #809).
+too_many_arguments = "forbid"
+cognitive_complexity = "warn"
+excessive_nesting = "warn"
+cargo = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+correctness = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+suspicious = { level = "warn", priority = -1 }
+# nursery = { level = "warn", priority = -1 }  # optional, might cause more false positives
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+as_pointer_underscore = "warn"
+assertions_on_result_states = "warn"
+clone_on_ref_ptr = "warn"
+deref_by_slicing = "warn"
+disallowed_script_idents = "warn"
+empty_drop = "warn"
+empty_enum_variants_with_brackets = "warn"
+empty_structs_with_brackets = "warn"
+fn_to_numeric_cast_any = "warn"
+if_then_some_else_none = "warn"
+map_err_ignore = "warn"
+redundant_type_annotations = "warn"
+renamed_function_params = "warn"
+semicolon_outside_block = "warn"
+undocumented_unsafe_blocks = "warn"
+unnecessary_safety_comment = "warn"
+unnecessary_safety_doc = "warn"
+unneeded_field_pattern = "warn"
+unused_result_ok = "warn"
+# May cause issues with structured logging otherwise.
+literal_string_with_formatting_args = "allow"
+# Transitive dependency version skew (thiserror, getrandom, zbus family, etc.) —
+# no source fix exists; converges as upstreams update (issue #804).
+multiple_crate_versions = { level = "allow" }
+# No rustdoc is published and the flagged fns are only reachable by same-repo
+# path-dependency siblings, so hand-written `# Errors` sections would be filler
+# (resolve-clippy-doc-lints / issue #816).
+missing_errors_doc = { level = "allow" }
+# Library crates below the shell must not write to the terminal — the shell owns
+# stdout/stderr and a stray print corrupts the TUI (issue #908). The four
+# packages that legitimately own a terminal stream mirror this block instead of
+# inheriting it: the `mbv` TUI binary, the `mbvd` daemon, `mbv-core` (its
+# examples are standalone CLI probes), and `mbv-owner` (its usage output, and
+# the start-up failure its launching Client reads back). Keep those mirrors in
+# sync with this block. `dbg!` is forbidden separately in clippy.toml (`disallowed-macros`,
+# issue #923). Direct `io::stdout()`/`io::stderr()` writes are the deliberate
+# escape hatch for the applog stderr sink and failure notice (mbv-core) and the
+# palette.json maintainer hint (mbv-theme); keep that set minimal.
+print_stdout = "deny"
+print_stderr = "deny"
+
+[workspace.lints.rust]
+ambiguous_negative_literals = "warn"
+missing_debug_implementations = "warn"
+redundant_imports = "warn"
+redundant_lifetimes = "warn"
+trivial_numeric_casts = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+unused_lifetimes = "warn"
+

@@ -17,20 +17,20 @@ workspace = true
 test = []
 
 [dependencies]
-mbv-theme = { path = "../mbv-theme" }
+mbv-theme = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 mbv-tui-support = { path = "../mbv-tui-support" }
-mbv-images = { path = "../mbv-images" }
-mbv-ui-model = { path = "../mbv-ui-model" }
+mbv-images = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-ui-model = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 ratatui.workspace = true
 ratatui-image.workspace = true
 textwrap = { workspace = true, features = ["unicode-width"] }
 unicode-width.workspace = true
 tui-scrollbar.workspace = true
-mbv-queue = { path = "../mbv-queue" }
-mbv-config = { path = "../mbv-config" }
-mbv-emby-model = { path = "../mbv-emby-model" }
-mbv-keybinds = { path = "../mbv-keybinds" }
-mbv-core = { path = "../mbv-core" }
+mbv-queue = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-config = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-emby-model = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-keybinds = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-core = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 
 [dev-dependencies]
 rstest.workspace = true

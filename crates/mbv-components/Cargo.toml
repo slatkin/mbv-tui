@@ -17,19 +17,19 @@ workspace = true
 test = ["mbv-ui-msg/test", "mbv-render/test"]
 
 [dependencies]
-mbv-surfaces = { path = "../mbv-surfaces" }
-mbv-ui-msg = { path = "../mbv-ui-msg" }
+mbv-surfaces = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-ui-msg = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 mbv-render = { path = "../mbv-render" }
-mbv-ui-model = { path = "../mbv-ui-model" }
-mbv-images = { path = "../mbv-images" }
-mbv-theme = { path = "../mbv-theme" }
+mbv-ui-model = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-images = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-theme = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 mbv-tui-support = { path = "../mbv-tui-support" }
-mbv-text = { path = "../mbv-text" }
-mbv-queue = { path = "../mbv-queue" }
-mbv-config = { path = "../mbv-config" }
-mbv-emby-model = { path = "../mbv-emby-model" }
-mbv-audiobookshelf = { path = "../mbv-audiobookshelf" }
-mbv-keybinds = { path = "../mbv-keybinds" }
+mbv-text = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-queue = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-config = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-emby-model = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-audiobookshelf = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-keybinds = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 textwrap = { workspace = true, features = ["unicode-width"] }
 time = { workspace = true, features = ["parsing"] }
 tuirealm.workspace = true
@@ -40,12 +40,12 @@ foldhash.workspace = true
 [dev-dependencies]
 rstest.workspace = true
 criterion.workspace = true
-mbv-queue = { path = "../mbv-queue" }
-mbv-config = { path = "../mbv-config" }
-mbv-audiobookshelf = { path = "../mbv-audiobookshelf" }
-mbv-emby-model = { path = "../mbv-emby-model", features = ["test"] }
-mbv-ids = { path = "../mbv-ids" }
-mbv-ui-msg = { path = "../mbv-ui-msg", features = ["test"] }
+mbv-queue = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-config = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-audiobookshelf = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-emby-model = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-ids = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-ui-msg = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
 mbv-render = { path = "../mbv-render", features = ["test"] }
 
 [[bench]]

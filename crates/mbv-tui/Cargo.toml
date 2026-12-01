@@ -90,32 +90,32 @@ test = [
 ]
 
 [dependencies]
-mbv-audiobookshelf = { path = "../mbv-audiobookshelf" }
-mbv-cast = { path = "../mbv-cast" }
-mbv-client-core = { path = "../mbv-client-core" }
+mbv-audiobookshelf = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-cast = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-client-core = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 mbv-components = { path = "../mbv-components" }
-mbv-config = { path = "../mbv-config" }
-mbv-core = { path = "../mbv-core" }
-mbv-ctrl = { path = "../mbv-ctrl" }
-mbv-daemon = { path = "../mbv-daemon" }
-mbv-desktop = { path = "../mbv-desktop" }
-mbv-emby = { path = "../mbv-emby" }
-mbv-emby-model = { path = "../mbv-emby-model" }
-mbv-feed = { path = "../mbv-feed" }
-mbv-ids = { path = "../mbv-ids" }
-mbv-images = { path = "../mbv-images" }
-mbv-keybinds = { path = "../mbv-keybinds" }
-mbv-net = { path = "../mbv-net" }
-mbv-player = { path = "../mbv-player" }
-mbv-queue = { path = "../mbv-queue" }
-mbv-remote-player = { path = "../mbv-remote-player" }
+mbv-config = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-core = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-ctrl = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-daemon = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-desktop = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-emby = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-emby-model = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-feed = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-ids = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-images = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-keybinds = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-net = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-player = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-queue = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-remote-player = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 mbv-render = { path = "../mbv-render" }
-mbv-surfaces = { path = "../mbv-surfaces" }
-mbv-theme = { path = "../mbv-theme" }
+mbv-surfaces = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-theme = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 mbv-tui-support = { path = "../mbv-tui-support" }
-mbv-ui-model = { path = "../mbv-ui-model" }
-mbv-ui-msg = { path = "../mbv-ui-msg" }
-mbv-visualizer = { path = "../mbv-visualizer" }
+mbv-ui-model = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-ui-msg = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-visualizer = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
 crossterm.workspace = true
 image = { workspace = true, features = ["jpeg", "png", "gif", "webp", "bmp"] }
 libc.workspace = true
@@ -131,18 +131,18 @@ tuirealm.workspace = true
 [dev-dependencies]
 # The `test` feature exposes the core's stub fixtures and test seams. It is a
 # dev dependency only: no shipped build enables it (design D4e).
-mbv-client-core = { path = "../mbv-client-core", features = ["test"] }
-mbv-ui-msg = { path = "../mbv-ui-msg", features = ["test"] }
-mbv-cast = { path = "../mbv-cast", features = ["test"] }
-mbv-images = { path = "../mbv-images", features = ["test"] }
-mbv-core = { path = "../mbv-core" }
-mbv-remote-player = { path = "../mbv-remote-player", features = ["test"] }
-mbv-player = { path = "../mbv-player", features = ["test"] }
-mbv-config = { path = "../mbv-config", features = ["test"] }
-mbv-net = { path = "../mbv-net", features = ["test"] }
-mbv-emby-model = { path = "../mbv-emby-model", features = ["test"] }
-mbv-emby = { path = "../mbv-emby", features = ["test"] }
-mbv-ui-model = { path = "../mbv-ui-model", features = ["test"] }
+mbv-client-core = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-ui-msg = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-cast = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-images = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-core = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732" }
+mbv-remote-player = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-player = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-config = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-net = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-emby-model = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-emby = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
+mbv-ui-model = { git = "https://github.com/slatkin/mbv", rev = "9212c34819996391d56c5fcedb72e2f6f4652732", features = ["test"] }
 mbv-render = { path = "../mbv-render", features = ["test"] }
 mbv-components = { path = "../mbv-components", features = ["test"] }
 mbv-tui-support = { path = "../mbv-tui-support", features = ["test"] }
